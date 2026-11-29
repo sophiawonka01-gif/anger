@@ -1,4 +1,5 @@
 title: Start
+position: -10,5
 color: 926402
 ---
 <<declare $keyUsed= false>>
@@ -17,9 +18,6 @@ color: 926402
 <<declare $hasCoin= false>>
 <<declare $coinInNest = false>>
 
-<<declare $mutterTime = 0>>
-<<declare $mutterTag = 0>>
-
 <<declare $time = 0>>
 <<declare $timeWord="morning">>
 <<declare $day= 0>>
@@ -27,10 +25,13 @@ color: 926402
 
 <<declare $changed = false>>
 
-Your goal: In three days big things will happen. Make sure that Red Riding Hood survives.
+<<declare $jägerHatMesser = true>>
+<<declare $rrrHatMesser = false>>
+
+Your goal: In three days big things will happen. Make sure that Red Riding Hood saves herself.
 
 You awake in the body of a raven sitting in an unfinished nest. This form feels foreign to you and you have no recollection of what happend before you awoke.
--> Look around
+-> Look around your nest
     <<jump NestUmsehen>>
 ===
 
@@ -41,7 +42,6 @@ position: -24,1503
 ---
 You didn't manage to save Red Riding Hood. Please restart the game.
 ===
-
 
 //Nest
 title: NestUmsehen
@@ -137,7 +137,7 @@ You retrun to your nest. You can drop of items here for safekeeping and pick up 
     <<set $knifeInNest to false>>
     You pick up the knife.
 <<endif>>
--> Go back
+-> Go back into the forest
     <<jump Wald>>
 ===
 
@@ -181,7 +181,15 @@ position: -7,687
 <<endif>>
 
 //Game Over Condition
-<<if $day == 3>>
+<<if $day == 2 && $time == 5>>
+    <<if $hasKnife == true>>
+        <<jump RavenEnding>>
+    <<elseif $jägerHatMesser == true>>
+        <<jump JägerEnding>>
+    <<elseif $rrrHatMesser == true>>
+        <<jump RRREnding>>
+    <<endif>>
+<<elseif $day == 3>>
     <<jump GameOver>>
 <<endif>>
 
@@ -234,7 +242,15 @@ position: -1049,1117
 <<endif>>
 
 //Game Over Condition
-<<if $day == 3>>
+<<if $day == 2 && $time == 5>>
+    <<if $hasKnife == true>>
+        <<jump RavenEnding>>
+    <<elseif $jägerHatMesser == true>>
+        <<jump JägerEnding>>
+    <<elseif $rrrHatMesser == true>>
+        <<jump RRREnding>>
+    <<endif>>
+<<elseif $day == 3>>
     <<jump GameOver>>
 <<endif>>
 
@@ -254,7 +270,7 @@ cluster: Jägerhaus
 position: -1345,1322
 ---
 You reach a plain grave. You can't make out a name on the headstone.
--> Go back
+-> Go back to the hut
     <<jump JägerHaus>>
 ===
 
@@ -270,7 +286,7 @@ position: -1046,1326
         <<jump JägerInsideHouse>>
 <<else>>
     The door is locked.
-        -> Go back
+        -> Go back onto the clearing
         <<jump JägerHaus>>
 <<endif>> 
 ===
@@ -282,7 +298,6 @@ position: -1050,1508
 ---
 You head inside the hut. In the middle of the room stands a table. Something on it sparkles alluring.
 -> Analouge puzzle
-    <<set $hasKnife to true>>
     <<jump JägerGetKnife>>
 -> Go back outside
     <<jump JägerHaus>>
@@ -306,17 +321,50 @@ position: -789,1327
 You climb onto the table. There is a knife glinting in front of you.
 -> Pick up the knife
     <<set $hasKnife to true>>
+    <<set $jägerHatMesser to false>>
     <<jump JägerHasKnife>>
+-> Leave the knife on the table and get down
+    <<jump JägerNotPick>>
+===
+
+title: JägerNotPick
+color: de0d0d
+cluster: Jägerhaus
+position: -790,1116
+---
+You leave the knife behind and get down on the floor again.
+-> Climb up the table
+    <<jump JägerAufTisch>>
+-> Leave the hut
+    <<jump JägerHaus>>
 ===
 
 title: JägerHasKnife
 color: de0d0d
 cluster: Jägerhaus
-position: -518,1326
+position: -538,1516
 ---
 You pick up the knife.
 -> Jump down from the table
     <<jump JägerDone>>
+-> Drop the knife
+    <<set $jägerHatMesser to true>>
+    <<set $hasKnife to false>>
+    <<jump JägerDroped>>
+===
+
+title: JägerDroped
+color: de0d0d
+cluster: Jägerhaus
+position: -534,1327
+---
+You drop the knife on the table.
+-> Pick up the knife
+    <<set $jägerHatMesser to false>>
+    <<set $hasKnife to true>>
+    <<jump JägerHasKnife>>
+-> Get down from the table
+    <<jump JägerNotPick>>
 ===
 
 title: JägerDone
@@ -354,10 +402,20 @@ position: -1036,361
     <<set $day to $day + 1>>
     <<set $dayNumber to $dayNumber + 1>>
     <<set $time to 0>>
+    -> It is getting dark. Return to your nest.
+      <<jump NestPutDown>>
 <<endif>>
 
 //Game Over Condition
-<<if $day == 3>>
+<<if $day == 2 && $time == 5>>
+    <<if $hasKnife == true>>
+        <<jump RavenEnding>>
+    <<elseif $jägerHatMesser == true>>
+        <<jump JägerEnding>>
+    <<elseif $rrrHatMesser == true>>
+        <<jump RRREnding>>
+    <<endif>>
+<<elseif $day == 3>>
     <<jump GameOver>>
 <<endif>>
 
@@ -392,15 +450,28 @@ position: 432,1109
     <<set $day to $day + 1>>
     <<set $dayNumber to $dayNumber + 1>>
     <<set $time to 0>>
+    -> It is getting dark. Return to your nest.
+        <<jump NestPutDown>>
 <<endif>>
 
 //Game Over Condition
-<<if $day == 3>>
+<<if $day == 2 && $time == 5>>
+    <<if $hasKnife == true>>
+        <<jump RavenEnding>>
+    <<elseif $jägerHatMesser == true>>
+        <<jump JägerEnding>>
+    <<elseif $rrrHatMesser == true>>
+        <<jump RRREnding>>
+    <<endif>>
+<<elseif $day == 3>>
     <<jump GameOver>>
 <<endif>>
 
-It is {$timeWord} on day {$dayNumber}. You stumble into a small town. You see many houses and can hear the cheerful cries of playing children.
--> Take a look around
+It is {$timeWord} on day {$dayNumber}. You stumble into a small town. You see many houses and can hear the cheerful cries of playing children. 
+<<once>>
+You see a girl with a red hood emerging from one of the houses. She puts down a basket near the doorstep before joining the other kids playing.
+<<endonce>>
+-> Go towards the girls house
     <<jump MutterHaus>>
 -> Go back into the forest
     <<set $time to $time + 1>>
@@ -433,36 +504,84 @@ position: 429,1293
 <<endif>>
 
 //Game Over Condition
-<<if $day == 3>>
+<<if $day == 2 && $time == 5>>
+    <<if $hasKnife == true>>
+        <<jump RavenEnding>>
+    <<elseif $jägerHatMesser == true>>
+        <<jump JägerEnding>>
+    <<elseif $rrrHatMesser == true>>
+        <<jump RRREnding>>
+    <<endif>>
+<<elseif $day == 3>>
     <<jump GameOver>>
 <<endif>>
 
 
-In front of you stands a small house.
+In front of you stands a small house. Next to the door stands the basket belonging to the girl with the red hood.
+<<if $hasKnife == true>>
+    You could put the knife into the basket. This decision is permanent and can't be taken back.
+    -> Put the knife into the basket
+        <<jump AreYouSureRRR>>
+    -> Leave the basket be
+        <<jump MutterHaus>>
+<<endif>>
+
 <<if $hasBoquet == true>>
     You could lay something down on the doorstep.
     -> Drop the flower bouquet
         <<set $hasBoquet to false>>
-        <<once>>
-            <<set $mutterTag to $day>>
-            <<set $mutterTime to $time>>
-        <<endonce>>
         <<set $changed to true>>
         Maybe you'll get something in return if you come back later.
-    -> Go back 
+            -> Wait some time 
+                <<set $time to $time + 1>>
+                <<if $time == 0>>
+                    <<set $timeWord to "morning">>
+                <<elseif $time == 1>>
+                    <<set $timeWord to "late morning">>
+                <<elseif $time == 2>>
+                    <<set $timeWord to "noon">>
+                <<elseif $time == 3>>
+                    <<set $timeWord to "afternoon">>
+                <<elseif $time == 4>>
+                    <<set $timeWord to "evening">>
+                <<elseif $time == 5>>
+                    <<set $timeWord to "night">>
+                <<endif>>
+                You wait some time. It is now {$timeWord} on day {$dayNumber}.
+                <<jump MutterHaus>>
+            -> Go back into the town
+                <<jump Stadt>>
+    -> Go back into the town
         <<jump Stadt>>
 <<elseif $changed == true>>
     You see something shiny on the doorstep. As you get closer you can make out a small coin laying before you.
     -> Pick up the coin
         <<set $hasCoin to true>>
-        -> Go back 
+        <<set $changed to false>>
+        -> Go back into the town
             <<jump Stadt>>
-    -> Go back
+    -> Go back into the town
         <<jump Stadt>>
 <<endif>>
--> Go back
+-> Go back into the town
     <<jump Stadt>>
 ===
+
+title: AreYouSureRRR
+---
+Are you sure?
+-> Yes, put the knife into the basket
+    <<set $hasKnife to false>>
+    <<set $rrrHatMesser to true>>
+    Would you like to skip time or look around?
+        -> Skip time
+            <<jump RRREnding>>
+        -> Look around 
+            <<jump MutterHaus>>
+-> No, go back
+    <<jump MutterHaus>>
+===
+
 
 //Blumenfeld
 title: Blumenfeld
@@ -472,16 +591,18 @@ position: -1343,869
 ---
 <<if $flowersPicked == false>>
     You enter a small flower field close to the path. The flowers smell delightfull. 
-    -> Pick flowers
+    -> Pick some flowers
         <<set $flowersPicked to true>>
         <<jump BlumenfeldPicked>>
     -> Go back
         <<jump Wald>>
 <<else>>
-    There are no more flowers left to pick. 
-    -> Pick up flowers
-        <<jump BlumenfeldPicked>>
-    -> Go back
+    There are no more flowers left to pick.
+    <<if $hasBoquet == false>>
+      -> Pick up flowers
+          <<jump BlumenfeldPicked>>
+    <<endif>>
+    -> Go back into the forest
         <<jump Wald>>
 <<endif>>
 ===
@@ -517,19 +638,19 @@ color: 5d4469
 cluster: Elsterbaum
 position: 821,666
 ---
+<<once>>
 There is an old dead tree in front of you. From ist baren branches hang keys in different shapes and sizes. You can hear the cackle of magpies right before they appear. They look at you with interest.
-<<if $hasBoquet == true>>
-    -> Give the flower boquet to the magpies
+<<else>>
+The magpies keep looking at you.
+<<endonce>>
+-> Give the flower boquet to the magpies <<if $hasBoquet == true>>
     <<jump ElsterbaumNegativ>>
-<<endif>>
-<<if $hasKnife == true>>
-    -> Give the knife to the magpies
+-> Give the knife to the magpies <<if $hasKnife == true>>
     <<jump ElsterbaumNegativ>>
-<<endif>>
-<<if $hasCoin == true>>
-    -> Give the coin to the magpies
+-> Give the coin to the magpies <<if $hasCoin == true>>
     <<jump ElsterbaumGiveKey>>
-<<endif>>
+-> Go back into the forest 
+    <<jump Wald>>
 ===
 
 title: ElsterbaumNegativ
@@ -539,9 +660,10 @@ position: 1058,665
 ---
 The magpies look at you confused. With their raspy voices they chant in unison
 "An Mannes Ort gelangst du nur
-Geht funkeln um im Lauf der Unterholz
+Geht funkeln um im Lauf der Uhr
 Für Glanz in Gold
 Gibt's Glanz an Schnur"
+  <<jump Elsterbaum>>
 ===
 
 title: ElsterbaumGiveKey
@@ -552,6 +674,7 @@ position: 1063,830
 The magpies caw excited and their eyes light up when you present the coin. One of the magpies takes a key from a branch and flies down to you.
 -> Exchange the coin for the key
     <<set $hasCoin to false>>
+    <<set $hasKey to true>>
     <<jump ElsterbaumDone>>
 ===
 
@@ -563,4 +686,19 @@ position: 819,833
 The magpie picks up the coin and flies back to its flock. With many cackles and caws the whole flock disappears again. There is nothing left to do here now.
 -> Go back into the forest
     <<jump Wald>>
+===
+
+title: RavenEnding
+---
+text
+===
+
+title: JägerEnding
+---
+text
+===
+
+title: RRREnding
+---
+text
 ===
