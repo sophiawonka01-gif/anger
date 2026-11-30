@@ -690,15 +690,21 @@ The magpie picks up the coin and flies back to its flock. With many cackles and 
 
 title: RavenEnding
 ---
-text
+The three days are over. You didn't give the knife to anybody. You follow Red Riding Hood and see her get eaten by the wolf. 
+The huntsman isn't able to cut open the wolfs stomach. Red Riding Hood and her grandma both die.
+You didn't achieve the goal.
 ===
 
 title: JägerEnding
 ---
-text
+The three days are over. You leave the knife in the huntsmans hut. You follow Red Riding Hood into the forest.
+She doesn't recognize the wolf and gets eaten. The huntsman arrives and saves both Red Riding Hood and her grandma.
+You didn't achieve the goal, but Red Riding Hood lives.
 ===
 
 title: RRREnding
 ---
-text
+The three days are over. You watch as Red Riding Hood picks up the basket with the knife and heads into the forest. 
+She doesn't recognize the wolf and gets eaten, but can save herself by cutting open his stomach from the inside.
+You achieved the goal.
 ===
