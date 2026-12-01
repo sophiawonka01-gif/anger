@@ -11,6 +11,7 @@ color: 926402
 
 <<declare $hasBoquet = false>>
 <<declare $bouqetInNest = false>>
+<<declare $bouqetGiven = false>>
 
 <<declare $hasKnife = false>>
 <<declare $knifeInNest = false>>
@@ -33,14 +34,6 @@ Your goal: In three days big things will happen. Make sure that Red Riding Hood 
 You awake in the body of a raven sitting in an unfinished nest. This form feels foreign to you and you have no recollection of what happend before you awoke.
 -> Look around your nest
     <<jump NestUmsehen>>
-===
-
-//Game Over
-title: GameOver
-color: 24466b
-position: -24,1503
----
-You didn't manage to save Red Riding Hood. Please restart the game.
 ===
 
 //Nest
@@ -88,55 +81,41 @@ color: purple
 position: -307,232
 ---
 You retrun to your nest. You can drop of items here for safekeeping and pick up dropped items.
-<<if $hasBoquet == true>>
- -> Drop the flower bouquet
+-> Don't drop anything
+    -> Go back into the forest
+        <<jump Wald>>
+ -> Drop the flower bouquet <<if $hasBoquet == true>>
     <<set $hasBoquet to false>>
     <<set $bouqetInNest to true>>
     You drop the flower bouquet.
-<<endif>>
-<<if $hasCoin == true>>
--> Drop the coin
+-> Drop the coin <<if $hasCoin == true>>
     <<set $hasCoin to false>>
     <<set $coinInNest to true>>
     You drop the coin.
-<<endif>>
-<<if $hasKey== true>>
--> Drop the key
+-> Drop the key <<if $hasKey == true>>
     <<set $hasKey to false>>
     <<set $keyInNest to true>>
     You drop the key.
-<<endif>>
-<<if $hasKnife == true>>
--> Drop the knife
+-> Drop the knife <<if $hasKnife == true>>
     <<set $hasKnife to false>>
     <<set $knifeInNest to true>>
     You drop the knife.
-<<endif>>
-
-<<if $hasBoquet == false && $bouqetInNest == true>>
-    -> Pick up the flower bouquet
-        <<set $hasBoquet to true>>
-        <<set $bouqetInNest to false>>
-        You pick up the flower bouquet.
-<<endif>>
-<<if $hasCoin == false && $coinInNest == true>>
-    -> Pick up the coin
-        <<set $hasCoin to true>>
-        <<set $coinInNest to false>>
-        You pick up the coin.
-<<endif>>
-<<if $hasKey == false && $keyInNest == true>>
-    -> Pick up the key
-        <<set $hasKey to true>>
-        <<set $keyInNest to false>>
-        You pick up the key.
-<<endif>>
-<<if $hasKnife == false && $knifeInNest == true>>
-    -> Pick up the knife
+-> Pick up the flower bouquet <<if $hasBoquet == false && $bouqetInNest == true>>
+    <<set $hasBoquet to true>>
+    <<set $bouqetInNest to false>>
+    You pick up the flower bouquet.
+-> Pick up the coin <<if $hasCoin == false && $coinInNest == true>>
+    <<set $hasCoin to true>>
+    <<set $coinInNest to false>>
+    You pick up the coin.
+-> Pick up the key <<if $hasKey == false && $keyInNest == true>>
+    <<set $hasKey to true>>
+    <<set $keyInNest to false>>
+    You pick up the key.
+-> Pick up the knife <<if $hasKnife == false && $knifeInNest == true>>
     <<set $hasKnife to true>>
     <<set $knifeInNest to false>>
     You pick up the knife.
-<<endif>>
 -> Go back into the forest
     <<jump Wald>>
 ===
@@ -189,8 +168,6 @@ position: -7,687
     <<elseif $rrrHatMesser == true>>
         <<jump RRREnding>>
     <<endif>>
-<<elseif $day == 3>>
-    <<jump GameOver>>
 <<endif>>
 
 It is {$timeWord} on day {$dayNumber}. You enter a gloomy forest. Multiple paths are leading away from here.
@@ -250,8 +227,6 @@ position: -1049,1117
     <<elseif $rrrHatMesser == true>>
         <<jump RRREnding>>
     <<endif>>
-<<elseif $day == 3>>
-    <<jump GameOver>>
 <<endif>>
 
 It is {$timeWord} on day {$dayNumber}. Before you lays a small hut in a clearing.
@@ -415,8 +390,6 @@ position: -1036,361
     <<elseif $rrrHatMesser == true>>
         <<jump RRREnding>>
     <<endif>>
-<<elseif $day == 3>>
-    <<jump GameOver>>
 <<endif>>
 
 It is {$timeWord} on day {$dayNumber}. You stumble upon a small house in the middle of a clearing. Smoke is rising from the chimney.
@@ -463,8 +436,6 @@ position: 432,1109
     <<elseif $rrrHatMesser == true>>
         <<jump RRREnding>>
     <<endif>>
-<<elseif $day == 3>>
-    <<jump GameOver>>
 <<endif>>
 
 It is {$timeWord} on day {$dayNumber}. You stumble into a small town. You see many houses and can hear the cheerful cries of playing children. 
@@ -512,8 +483,6 @@ position: 429,1293
     <<elseif $rrrHatMesser == true>>
         <<jump RRREnding>>
     <<endif>>
-<<elseif $day == 3>>
-    <<jump GameOver>>
 <<endif>>
 
 
@@ -531,6 +500,7 @@ In front of you stands a small house. Next to the door stands the basket belongi
     -> Drop the flower bouquet
         <<set $hasBoquet to false>>
         <<set $changed to true>>
+        <<set $bouqetGiven to true>>
         Maybe you'll get something in return if you come back later.
             -> Wait some time 
                 <<set $time to $time + 1>>
@@ -598,7 +568,7 @@ position: -1343,869
         <<jump Wald>>
 <<else>>
     There are no more flowers left to pick.
-    <<if $hasBoquet == false>>
+    <<if $hasBoquet == false && $bouqetGiven == false>>
       -> Pick up flowers
           <<jump BlumenfeldPicked>>
     <<endif>>
@@ -640,6 +610,11 @@ position: 821,666
 ---
 <<once>>
 There is an old dead tree in front of you. From ist baren branches hang keys in different shapes and sizes. You can hear the cackle of magpies right before they appear. They look at you with interest.
+With their raspy voice they chant in unison
+"the nest of man, you only reach
+with glint on strings hanging from trees
+for golden gleam – thats what we seek
+the future folds within in your beak"
 <<else>>
 The magpies keep looking at you.
 <<endonce>>
@@ -659,10 +634,10 @@ cluster: Elsterbaum
 position: 1058,665
 ---
 The magpies look at you confused. With their raspy voices they chant in unison
-"An Mannes Ort gelangst du nur
-Geht funkeln um im Lauf der Uhr
-Für Glanz in Gold
-Gibt's Glanz an Schnur"
+"the nest of man, you only reach
+with glint on strings hanging from trees
+for golden gleam – thats what we seek
+the future folds within in your beak"
   <<jump Elsterbaum>>
 ===
 
